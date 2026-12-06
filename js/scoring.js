@@ -80,8 +80,7 @@
         chat: { label: T`Vit avec un chat`, fit: b => u(b, 'chats'), yes: T`Chat`, no: T`Chasse les chats` },
         chien: { label: T`Vit avec un chien`, fit: b => u(b, 'chiens'), yes: T`Autres chiens`, no: T`Préfère être seul chien` },
         discret: { label: T`Plutôt discret`, fit: b => 1 - u(b, 'aboiements'), yes: T`Discret`, no: T`Aboie souvent` },
-        chaleur: { label: T`Supporte la chaleur`, fit: b => u(b, 'chaleur'), yes: T`Chaleur`, no: T`Craint la chaleur` },
-        bave: { label: T`Bave peu`, weight: 0.5, fit: b => 1 - u(b, 'bave'), yes: T`Bave peu`, no: T`Bave` }
+        chaleur: { label: T`Supporte la chaleur`, fit: b => u(b, 'chaleur'), yes: T`Chaleur`, no: T`Craint la chaleur` }
     };
 
     // Profils en un clic : raccourcis qui positionnent l'état
@@ -156,6 +155,8 @@
         if (state.sizes.length && !state.sizes.includes(SIZE_ID[b.physical?.size_category])) return false;
         if (state.coats.length && !state.coats.includes(b.coat?.length)) return false;
         if (state.hypo && !b.hypoallergenic) return false;
+        // « Bave peu » est un critère du chien (rubrique « Le chien ») : il retire les races notées 3 et plus en bave.
+        if (state.bave && b.scores.bave > 2) return false;
         if (state.entretien && b.scores.entretien_pelage > state.entretien) return false;
         if (state.france && b.country_code !== 'FR') return false;
         if (state.groups.length && !state.groups.includes(b.fci?.group || 0)) return false;

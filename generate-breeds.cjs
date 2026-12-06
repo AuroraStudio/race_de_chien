@@ -1341,8 +1341,7 @@ function methodPage() {
                 <ul class="mt-4 space-y-2 leading-relaxed text-slate-700">
                     <li>• La question des <strong>enfants</strong> compte double.</li>
                     <li>• L’<strong>expérience</strong> du maître et le <strong>rythme</strong> de vie comptent une fois et demie.</li>
-                    <li>• La bave compte pour moitié.</li>
-                    <li>• Les critères de la rubrique « Le chien » (taille, poil, groupe, races qui perdent très peu de poils) ne notent pas : ils retirent de la liste les races qui n’y répondent pas.</li>
+                    <li>• Les critères de la rubrique « Le chien » (taille, poil, groupe, races qui perdent très peu de poils, races qui bavent peu) ne notent pas : ils retirent de la liste les races qui n’y répondent pas.</li>
                 </ul>
                 <p class="mt-4 leading-relaxed text-slate-700">Une sélection thématique retient les races qui atteignent au moins 70 % sur son critère, dans la limite de 24 races, et les classe de la plus compatible à la moins compatible.</p>
             </section>

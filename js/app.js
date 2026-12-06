@@ -89,6 +89,7 @@
         }).join('');
         const toggles = [
             { key: 'hypo', label: T`Perd très peu de poils`, hint: T`utile en cas d’allergie` },
+            { key: 'bave', label: T`Bave peu` },
             { key: 'france', label: T`Races françaises` },
             { key: 'nocat', label: T`Exclure les chiens catégorisés` }
         ];
@@ -120,6 +121,7 @@
         for (const c of state.coats) chips.push({ label: T`Poil ${(COAT_LABEL[c] || c).toLowerCase()}`, clear: { coats: state.coats.filter(x => x !== c) } });
         if (state.entretien) chips.push({ label: T`Entretien : ${ENTRETIEN.find(e => e.v === state.entretien)?.label.toLowerCase()}`, clear: { entretien: 0 } });
         if (state.hypo) chips.push({ label: T`Perd très peu de poils`, clear: { hypo: false } });
+        if (state.bave) chips.push({ label: T`Bave peu`, clear: { bave: false } });
         if (state.france) chips.push({ label: T`Races françaises`, clear: { france: false } });
         if (state.nocat) chips.push({ label: T`Sans chiens catégorisés`, clear: { nocat: false } });
         for (const g of state.groups) chips.push({ label: g ? T`Groupe ${g}` : T`Groupe non reconnu`, clear: { groups: state.groups.filter(x => x !== g) } });
@@ -315,7 +317,7 @@
     // Aucun résultat : on propose le critère à retirer qui libère le plus de races
     function emptyState() {
         const tries = [
-            ['sizes', { sizes: [] }, T`la taille`], ['coats', { coats: [] }, T`le poil`], ['hypo', { hypo: false }, T`« perd très peu de poils »`],
+            ['sizes', { sizes: [] }, T`la taille`], ['coats', { coats: [] }, T`le poil`], ['hypo', { hypo: false }, T`« perd très peu de poils »`], ['bave', { bave: false }, T`« bave peu »`],
             ['entretien', { entretien: 0 }, T`l’entretien`], ['france', { france: false }, T`« races françaises »`],
             ['groups', { groups: [] }, T`le groupe`], ['q', { q: '' }, T`la recherche`], ['nocat', { nocat: false }, T`l’exclusion des catégorisés`]
         ].filter(([k]) => Array.isArray(state[k]) ? state[k].length : state[k]);
