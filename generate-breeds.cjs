@@ -550,6 +550,10 @@ const commonVars = {
     ...versions
 };
 
+// Image de partage par défaut (celle de l'accueil) pour les pages sans photo propre :
+// sans og:image, un lien partagé s'affiche sans visuel.
+const OG_DEFAUT = `${SITE_URL}/images/breeds/bouledogue-francais.jpg`;
+
 function headMeta({ title, description, url, image, type = 'website' }) {
     return `    <title>${esc(title)}</title>
     <meta name="description" content="${esc(description)}">
@@ -558,7 +562,7 @@ function headMeta({ title, description, url, image, type = 'website' }) {
     <meta property="og:title" content="${esc(title)}">
     <meta property="og:description" content="${esc(description)}">
     <meta property="og:url" content="${url}">
-    ${image ? `<meta property="og:image" content="${image}">` : ''}
+    <meta property="og:image" content="${image || OG_DEFAUT}">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="Race de Chien">
     <meta name="twitter:card" content="summary_large_image">`;
@@ -1053,7 +1057,7 @@ function selectionPage(sel) {
             <ul class="mt-3 flex flex-wrap gap-2">${others.map(o => `<li><a href="/selections/${o.slug}" class="opt">${icon(o.icon)}${esc(o.short)}</a></li>`).join('')}</ul>
         </section>
     </main>`;
-    return page({ head: headMeta({ title: withBrand(sel.seo || sel.title), description, url }) + ldTag([ld, crumbsLd([...(sel.combo ? [[crumbTrail[0][0], crumbTrail[0][1]]] : []), [sel.short, `/selections/${sel.slug}`]])]), body });
+    return page({ head: headMeta({ title: withBrand(sel.seo || sel.title), description, url, image: top[0]?.breed?.image ? `${SITE_URL}/${top[0].breed.image.url}` : null }) + ldTag([ld, crumbsLd([...(sel.combo ? [[crumbTrail[0][0], crumbTrail[0][1]]] : []), [sel.short, `/selections/${sel.slug}`]])]), body });
 }
 
 // ============================================
