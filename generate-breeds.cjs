@@ -524,7 +524,7 @@ function selectionResults(sel) {
             .filter(x => x.ok).sort((a, c) => c.pct - a.pct || (c.breed.lof?.['2025'] ?? 0) - (a.breed.lof?.['2025'] ?? 0));
         return { top: list.slice(0, 24), avoid: [], state };
     }
-    const { results, criteria } = S.rank(breeds, state);
+    const { results, criteria } = S.rank(breeds, { ...state, classerSeulement: true });
     const top = criteria.length ? results.filter(r => r.pct >= 70) : results;
     const avoid = criteria.length && sel.avoid ? results.slice().reverse().filter(r => r.pct <= 40).slice(0, 6) : [];
     return { top: sel.all ? top : top.slice(0, 24), total: top.length, avoid, state };
@@ -1341,7 +1341,7 @@ function methodPage() {
                 <ul class="mt-4 space-y-2 leading-relaxed text-slate-700">
                     <li>• La question des <strong>enfants</strong> compte double.</li>
                     <li>• L’<strong>expérience</strong> du maître et le <strong>rythme</strong> de vie comptent une fois et demie.</li>
-                    <li>• Les critères de la rubrique « Le chien » (taille, poil, groupe, races qui perdent très peu de poils, races qui bavent peu) ne notent pas : ils retirent de la liste les races qui n’y répondent pas.</li>
+                    <li>• Les critères de la rubrique « Le chien » (taille, poil, groupe, races qui perdent très peu de poils, races qui bavent peu, qui aboient peu ou qui supportent la chaleur) ne notent pas : ils retirent de la liste les races qui n’y répondent pas.</li>
                 </ul>
                 <p class="mt-4 leading-relaxed text-slate-700">Une sélection thématique retient les races qui atteignent au moins 70 % sur son critère, dans la limite de 24 races, et les classe de la plus compatible à la moins compatible.</p>
             </section>

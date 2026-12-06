@@ -60,7 +60,7 @@
         $('rythme').innerHTML = RYTHME_LEVELS.map(l =>
             `<button type="button" class="seg !px-0 flex flex-col items-center gap-0.5" data-rythme="${l.v}" aria-pressed="${pressed(state.rythme === l.v)}" title="${esc(S.RYTHME[l.v])}">${ic(l.icon, 'h-5 w-5')}<span class="text-[11px]">${l.label}</span></button>`).join('');
         $('rythme-label').textContent = state.rythme ? RYTHME_LEVELS[state.rythme - 1].desc : T`Peu importe. Touchez un niveau pour classer les races selon leur énergie.`;
-        $('soft').innerHTML = Object.entries(S.SOFT).map(([key, c]) =>
+        $('soft').innerHTML = Object.entries(S.SOFT).filter(([, c]) => !c.filter).map(([key, c]) =>
             `<button type="button" class="opt" data-soft="${key}" aria-pressed="${pressed(state[key])}">${esc(c.label)}</button>`).join('');
         $('entretien').innerHTML = ENTRETIEN.map(e =>
             `<button type="button" class="seg" data-entretien="${e.v}" aria-pressed="${pressed(state.entretien === e.v)}">${e.label}</button>`).join('');
@@ -90,6 +90,7 @@
         const toggles = [
             { key: 'hypo', label: T`Perd très peu de poils`, hint: T`utile en cas d’allergie` },
             { key: 'bave', label: T`Bave peu` },
+            ...Object.entries(S.SOFT).filter(([, c]) => c.filter).map(([key, c]) => ({ key, label: c.label })),
             { key: 'france', label: T`Races françaises` },
             { key: 'nocat', label: T`Exclure les chiens catégorisés` }
         ];
@@ -317,7 +318,7 @@
     // Aucun résultat : on propose le critère à retirer qui libère le plus de races
     function emptyState() {
         const tries = [
-            ['sizes', { sizes: [] }, T`la taille`], ['coats', { coats: [] }, T`le poil`], ['hypo', { hypo: false }, T`« perd très peu de poils »`], ['bave', { bave: false }, T`« bave peu »`],
+            ['sizes', { sizes: [] }, T`la taille`], ['coats', { coats: [] }, T`le poil`], ['hypo', { hypo: false }, T`« perd très peu de poils »`], ['bave', { bave: false }, T`« bave peu »`], ['chaleur', { chaleur: false }, T`« supporte la chaleur »`], ['discret', { discret: false }, T`« plutôt discret »`],
             ['entretien', { entretien: 0 }, T`l’entretien`], ['france', { france: false }, T`« races françaises »`],
             ['groups', { groups: [] }, T`le groupe`], ['q', { q: '' }, T`la recherche`], ['nocat', { nocat: false }, T`l’exclusion des catégorisés`]
         ].filter(([k]) => Array.isArray(state[k]) ? state[k].length : state[k]);

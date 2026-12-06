@@ -79,8 +79,10 @@
     const SOFT = {
         chat: { label: T`Vit avec un chat`, fit: b => u(b, 'chats'), yes: T`Chat`, no: T`Chasse les chats` },
         chien: { label: T`Vit avec un chien`, fit: b => u(b, 'chiens'), yes: T`Autres chiens`, no: T`Préfère être seul chien` },
-        discret: { label: T`Plutôt discret`, fit: b => 1 - u(b, 'aboiements'), yes: T`Discret`, no: T`Aboie souvent` },
-        chaleur: { label: T`Supporte la chaleur`, fit: b => u(b, 'chaleur'), yes: T`Chaleur`, no: T`Craint la chaleur` }
+        discret: { label: T`Plutôt discret`, fit: b => 1 - u(b, 'aboiements'), yes: T`Discret`, no: T`Aboie souvent`, filter: b => b.scores.aboiements <= 2 },
+        // filter : critère du chien, affiché dans la rubrique « Le chien ». Il retire les races qui n'y répondent pas
+        // (aboiements notés 1 ou 2 ; tolérance à la chaleur bonne ou excellente) et continue de classer celles qui restent.
+        chaleur: { label: T`Supporte la chaleur`, fit: b => u(b, 'chaleur'), yes: T`Chaleur`, no: T`Craint la chaleur`, filter: b => b.scores.chaleur >= 4 }
     };
 
     // Profils en un clic : raccourcis qui positionnent l'état
@@ -157,6 +159,8 @@
         if (state.hypo && !b.hypoallergenic) return false;
         // « Bave peu » est un critère du chien (rubrique « Le chien ») : il retire les races notées 3 et plus en bave.
         if (state.bave && b.scores.bave > 2) return false;
+        // classerSeulement : les pages de sélection gardent toutes les races pour montrer aussi celles à éviter.
+        if (!state.classerSeulement) for (const [key, c] of Object.entries(SOFT)) if (c.filter && state[key] && !c.filter(b)) return false;
         if (state.entretien && b.scores.entretien_pelage > state.entretien) return false;
         if (state.france && b.country_code !== 'FR') return false;
         if (state.groups.length && !state.groups.includes(b.fci?.group || 0)) return false;
