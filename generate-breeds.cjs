@@ -505,6 +505,7 @@ const SELECTIONS = [
       intro: 'Une maison avec de jeunes enfants et un chat demande un chien patient, au faible instinct de chasse. Ces races sont bien notées sur les deux points. La cohabitation se passe d’autant mieux que le chien côtoie le chat dès son plus jeune âge.' },
     { combo: true, parents: ['chiens-pour-enfants', 'premier-chien'], slug: 'chiens-de-famille-pour-debutants', short: 'Chiens de famille pour débutants', icon: 'plant', state: { enfants: 'jeunes', experience: 'premier' },
       title: 'Chiens de famille pour débutants : les races faciles avec des enfants',
+      seo: 'Chiens de famille pour débutants : les races faciles',
       intro: 'Premier chien et jeunes enfants à la maison : il vous faut une race patiente, facile à éduquer et de bonne composition. Voici celles qui sont bien notées sur les deux points. Une éducation positive dès l’arrivée du chiot reste indispensable.' },
     { combo: true, parents: ['chiens-calmes', 'chiens-qui-supportent-la-solitude'], slug: 'chiens-calmes-qui-restent-seuls', short: 'Chiens calmes qui restent seuls', icon: 'clock', state: { rythme: 2, seul: 'long' },
       title: 'Chiens calmes qui supportent la solitude',
@@ -592,10 +593,12 @@ ${scripts}
 // ============================================
 
 // Titre de fiche : le plus complet qui tient dans les 60 caractères affichés par Google
-function breedTitle(n) {
+// avecPrix : la fiche affiche un prix relevé (data/prix-annonces.json), le titre l'annonce.
+function breedTitle(n, avecPrix = false) {
     const names = [n, n.replace(/\s*\([^)]*\)/, '')];
     for (const x of names) {
-        const t = [`${x} : caractère, éducation, santé et entretien`, `${x} : caractère, santé et entretien`, `${x} : caractère et santé`].find(t => t.length <= 60);
+        const t = [...(avecPrix ? [`${x} : caractère, prix, santé et entretien`, `${x} : caractère, prix et santé`] : []),
+            `${x} : caractère, éducation, santé et entretien`, `${x} : caractère, santé et entretien`, `${x} : caractère et santé`].find(t => t.length <= 60);
         if (t) return t;
     }
     return n;
@@ -771,14 +774,24 @@ function breedPage(b, legacy = false) {
     const groupLabel = b.fci?.group ? S.FCI_GROUPS[b.fci.group] : null;
     const gUrl = groupUrl(b.fci?.group);
     const word = k => SCORE_META[k].words[s[k] - 1].toLowerCase();
-    const title = breedTitle(b.name_fr);
+    const avecPrix = !legacy && !!PRIX.races[b.slug];
+    const title = breedTitle(b.name_fr, avecPrix);
     const size = [range(p.height_cm?.min, p.height_cm?.max, 'cm'), range(p.weight_kg?.min, p.weight_kg?.max, 'kg')].filter(Boolean).join(', ');
     const SIZE_DESC = { toy: 'très petit chien', small: 'petit chien', medium: 'chien de taille moyenne', large: 'grand chien', giant: 'très grand chien' };
     // La phrase la plus complète qui tient dans les 158 caractères affichés par Google, sans jamais couper un mot
     const descBase = `${b.name_fr} : ${SIZE_DESC[p.size_category] || 'chien'}${size ? ` (${size})` : ''}${b.origin ? `, origine : ${b.origin}` : ''}. Énergie ${word('energie')}, ${word('enfants')} avec les enfants.`;
     const description = legacy
         ? clip(`${b.name_fr}, ${SIZE_WORD[p.size_category] || ''} chien ${fromOrigin(b.origin)}${size ? ` (${size})` : ''}. Énergie ${word('energie')}, ${word('enfants')} avec les enfants. Caractère, santé, entretien et 20 notes.`)
-        : clip([`${descBase} Caractère, santé, entretien, 20 critères notés.`, `${descBase} Caractère, santé et entretien.`, descBase].find(t => t.length <= 158) || descBase);
+        : (() => {
+            // Taille, poids et espérance de vie en tête : ce sont des recherches fréquentes (« poids du… », « espérance de vie… »).
+            // On garde la variante la plus complète qui tient en 155 caractères, pour ne jamais finir sur « … ».
+            const vie = range(p.life_span_years?.min, p.life_span_years?.max, 'ans');
+            const tete = `${b.name_fr} : ${SIZE_DESC[p.size_category] || 'chien'}${size ? ` (${size})` : ''}${vie ? `, espérance de vie de ${vie}` : ''}.`;
+            const notes = `Énergie ${word('energie')}, ${word('enfants')} avec les enfants.`;
+            const fin = avecPrix ? 'Caractère, prix, santé et entretien.' : 'Caractère, santé et entretien.';
+            const origine = b.origin ? `Origine : ${b.origin}.` : '';
+            return clip([`${tete} ${origine} ${notes} ${fin}`, `${tete} ${notes} ${fin}`, `${tete} ${origine} ${notes}`, `${tete} ${notes}`, tete].map(t => t.replace(/\s+/g, ' ')).find(t => t.length <= 155) || descBase);
+        })();
     const img = b.image ? `${SITE_URL}/${b.image.url}` : null;
     const ld = [{
         '@context': 'https://schema.org', '@type': 'Article', headline: `${b.name_fr} : fiche complète de la race`, description,
@@ -1017,7 +1030,7 @@ function selectionPage(sel) {
     const SKIP = { logement: ['appartement'], seul: ['solitude'], rythme: ['energie'], enfants: ['enfants'], hypo: ['perte_poils'], chat: ['chats'], discret: ['aboiements'], chaleur: ['chaleur'], experience: ['education'] };
     const skip = Object.keys(sel.state).flatMap(k => SKIP[k] || []);
     const q = S.toQuery(state);
-    const description = clip(`${sel.intro.split('. ')[0]}. ${sel.all ? `Les ${top.length} races, avec photos et notes.` : `Notre classement de ${top.length} races, avec les raisons.`}`);
+    const description = clip(`${sel.intro.split('. ')[0].replace(/\.$/, '')}. ${sel.all ? `Les ${top.length} races, avec photos et notes.` : `Notre classement de ${top.length} races, avec les raisons.`}`);
     const ld = {
         '@context': 'https://schema.org', '@type': 'ItemList', name: sel.title,
         itemListElement: top.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/races/${r.breed.slug}`, name: r.breed.name_fr }))
@@ -1139,7 +1152,7 @@ function groupPage(g, N) {
     const list = groupBreeds(g, N);
     const url = `${SITE_URL}${groupUrl(g)}`;
     const title = (G.seo || `${G.title} : les {n} races (groupe ${g})`).replace('{n}', list.length);
-    const description = clip(`${G.intro.split(/(?<=[.:]) /)[0]} Les ${list.length} races du groupe ${g} de la FCI, avec photos, caractère et notes.`);
+    const description = clip(`${G.intro.split(/(?<=[.:]) /)[0].replace(/\s*:$/, '.')} Les ${list.length} races du groupe ${g} de la FCI, avec photos, caractère et notes.`);
     const others = Object.entries(GROUPS).filter(([k]) => Number(k) !== g);
     const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: G.h1, description, url,
         mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/races/${b.slug}`, name: b.name_fr })) } },
