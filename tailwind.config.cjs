@@ -1,6 +1,6 @@
 /** Feuille de style compilée (remplace le CDN Tailwind de démonstration) */
 module.exports = {
-    content: ['./*.html', './races/*.html', './selections/*.html', './js/*.js', '!./js/*.min.js', './generate-breeds.cjs', './scripts/*.cjs'],
+    content: ['./*.html', './races/*.html', './selections/*.html', './guides/*.html', './js/*.js', '!./js/*.min.js', './generate-breeds.cjs', './scripts/*.cjs'],
     theme: {
         extend: {
             fontFamily: { sans: ['Bricolage Grotesque', 'Bricolage Grotesque Fallback', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'] },
