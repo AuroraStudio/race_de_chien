@@ -752,6 +752,46 @@ function guideHtml(b) {
 <!--/guide-->`;
 }
 
+// Fiches approfondies (data/approfondis.json) : mâle ou femelle, robes, croissance, stérilisation, avec leurs sources ; français seulement
+const APPROFONDIS = fs.existsSync(path.join(ROOT, 'data/approfondis.json')) ? JSON.parse(read('data/approfondis.json')) : {};
+// Standards FCI lus le 30/12/2026 : numéro → fichier et date du standard en vigueur
+const FCI_STD = { 5: ['005g08-en', '08/09/2026'], 44: ['044g01-fr', '01/08/2023'], 45: ['045g02-fr', '25/03/2003'], 86: ['086g03-en', '08/09/2026'],
+    111: ['111g08-en', '08/09/2026'], 113: ['113g01-fr', '04/11/2008'], 122: ['122g08-en', '08/09/2026'], 148: ['148g04-fr', '25/05/2021'],
+    342: ['342g01-fr', '26/03/2009'], 345: ['345g03-fr', '08/10/2012'] };
+const APPRO_SOURCES = {
+    hart: ['Hart et coll., Frontiers in Veterinary Science, 2020 : âge de stérilisation chez 35 races (en anglais)', 'https://doi.org/10.3389/fvets.2020.00388'],
+    mix: ['Hart et coll., Frontiers in Veterinary Science, 2020 : âge de stérilisation chez les chiens croisés, par poids (en anglais)', 'https://doi.org/10.3389/fvets.2020.00472'],
+    rc: ['Royal Canin (fabricant d’aliments) : quand un chiot devient-il adulte ?', 'https://www.royalcanin.com/ch/fr-ch/dogs/puppy/when-does-my-puppy-become-an-adult-dog']
+};
+function approSource(k) {
+    if (!k.startsWith('fci:')) return APPRO_SOURCES[k];
+    const n = k.slice(4), [f, d] = FCI_STD[n];
+    return [`Standard FCI n° ${n}, en vigueur depuis le ${d}${f.endsWith('-en') ? ' (en anglais)' : ''}`, `https://www.fci.be/Nomenclature/Standards/${f}.pdf`];
+}
+function approfondiHtml(b) {
+    const a = APPROFONDIS[b.slug];
+    if (!a) return '';
+    const n = esc(b.name_fr.replace(/\s*\([^)]*\)/, ''));
+    const h3 = (id, t) => `
+                        <h3 id="${id}" class="mt-6 text-lg font-bold text-slate-900">${t}</h3>`;
+    const p = t => `
+                        <p class="mt-2 leading-relaxed text-slate-700">${esc(t)}</p>`;
+    return `
+<!--guide-->
+                    <section aria-labelledby="choisir">
+                        <h2 id="choisir" class="text-2xl font-bold text-slate-900">Bien choisir son ${n}</h2>${h3('male-femelle', 'Mâle ou femelle : les différences')}
+                        <div class="mt-3 overflow-hidden rounded-2xl border border-slate-200 bg-white"><table class="w-full border-collapse text-sm">
+                            <caption class="sr-only">${n} : mesures du mâle et de la femelle selon le standard</caption>
+                            <thead><tr class="text-left text-slate-600"><th scope="col" class="px-3 py-2.5 font-semibold">Mesure</th><th scope="col" class="px-3 py-2.5 font-semibold">Mâle</th><th scope="col" class="px-3 py-2.5 font-semibold">Femelle</th></tr></thead>
+                            <tbody>${a.tailles.map(([m, x, y]) => `<tr class="border-t border-slate-200"><th scope="row" class="px-3 py-2.5 text-left font-semibold text-slate-900">${esc(m)}</th><td class="px-3 py-2.5 text-slate-700">${esc(x)}</td><td class="px-3 py-2.5 text-slate-700">${esc(y)}</td></tr>`).join('')}</tbody>
+                        </table></div>${p(a.taille_note)}${h3('robes', 'Robes et couleurs')}
+                        <ul class="mt-3 list-disc space-y-1 pl-5 text-slate-700">${a.robes.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${p(a.robes_note)}${h3('croissance', 'La croissance du chiot')}${p(a.croissance)}${h3('sterilisation', 'Stérilisation : à quel âge ?')}${p(a.sterilisation)}
+                        <p class="mt-6 text-sm font-semibold text-slate-900">Sources</p>
+                        <ul class="mt-2 space-y-1 text-sm text-slate-600">${a.sources.map(approSource).map(([t, u]) => `<li><a href="${u}" rel="noopener" class="text-primary-700 underline">${esc(t)}</a></li>`).join('')}</ul>
+                    </section>
+<!--/guide-->`;
+}
+
 // Conseils d'entretien tirés des notes, pour les fiches qui n'ont pas encore leur section « Vivre avec… » écrite à la main
 const BRUSH = ['Un coup de brosse de temps en temps suffit.', 'Un brossage par semaine suffit en temps normal.', 'Comptez deux à trois brossages par semaine.',
     'Son poil demande un brossage presque quotidien et un toilettage régulier.', 'Son poil demande un brossage quotidien et des passages réguliers chez le toiletteur.'];
@@ -907,7 +947,7 @@ ${GUIDES[b.slug] ? '' : `<!--guide-->
                         <p class="mt-3 leading-relaxed text-slate-700">${esc(coatAdvice(b))}</p>
 <!--/guide-->`}
                     </section>
-${guideHtml(b)}
+${guideHtml(b)}${approfondiHtml(b)}
                 </div>
 
                 <aside class="order-first min-w-0 lg:order-none" aria-labelledby="bref">

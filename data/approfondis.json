@@ -1,0 +1,92 @@
+{
+ "golden-retriever": {
+  "tailles": [["Taille au garrot", "56 à 61 cm", "51 à 56 cm"]],
+  "taille_note": "Un mâle dépasse donc la plupart des femelles de cinq centimètres, et cela se voit aussi sur la balance. Le standard ne fixe pas de poids : la fourchette de 25 à 34 kg de cette fiche couvre les deux sexes, les femelles se situant plutôt en bas. Le caractère, lui, dépend davantage des parents, de la socialisation et de l’éducation que du sexe.",
+  "robes": ["Toutes les nuances d’or", "Toutes les nuances de crème"],
+  "robes_note": "Le standard exclut le rouge et l’acajou, et n’admet que quelques poils blancs sur la poitrine. Un Golden « blanc » est en réalité un crème très clair : ce n’est ni une variété à part, ni une rareté qui justifierait un prix plus élevé.",
+  "croissance": "Royal Canin, un fabricant d’aliments, considère les chiens de 26 à 44 kg comme adultes vers quinze mois. Le Golden atteint donc sa taille avant d’avoir fini de mûrir, et il garde un comportement de grand chiot bien après. Pendant la croissance, préférez les sorties courtes et répétées aux longues courses, et gardez-le mince : la race est sujette à la dysplasie de la hanche et du coude.",
+  "sterilisation": "C’est l’une des races où l’âge compte le plus. Dans une étude de l’université de Californie à Davis portant sur 1 247 Goldens, 5 % des mâles entiers avaient un trouble articulaire, contre 25 % de ceux opérés avant six mois. Les auteurs suggèrent d’attendre au moins un an pour un mâle. Pour une femelle, ils ont relevé davantage de cancers à tous les âges d’opération, et proposent de la laisser entière ou de l’opérer vers un an en restant vigilant.",
+  "sources": ["fci:111", "hart", "rc"]
+ },
+ "berger-australien": {
+  "tailles": [["Taille au garrot", "51 à 58 cm", "46 à 53 cm"]],
+  "taille_note": "Ce sont des tailles préférées, et le standard précise que la qualité du chien passe avant la taille. Il décrit aussi une crinière et un jabot plus marqués chez les mâles. Le poids n’y figure pas : la fourchette de 16 à 32 kg de cette fiche est large parce qu’elle va de la petite femelle au grand mâle.",
+  "robes": ["Bleu merle", "Noir", "Rouge merle", "Rouge"],
+  "robes_note": "Chacune existe avec ou sans taches blanches et avec ou sans marques feu, et le standard les met toutes à égalité. Les robes merle foncent avec l’âge : le chiot très clair que vous choisissez ne le restera pas forcément. Le blanc ne doit pas dominer sur la tête, et les yeux doivent être entourés de couleur.",
+  "croissance": "L’Aussie se trouve à cheval sur deux gabarits : Royal Canin, un fabricant d’aliments, situe l’âge adulte vers douze mois pour les chiens de 11 à 25 kg et vers quinze mois au-delà. Le corps est prêt avant la tête. Pendant cette période, misez sur les apprentissages, le calme et les jeux de réflexion plutôt que sur les sauts et les longues sorties à vélo.",
+  "sterilisation": "Dans une étude de l’université de Californie à Davis portant sur 440 Bergers Australiens, la stérilisation n’a pas augmenté nettement les troubles articulaires, quel que soit l’âge. Chez les femelles opérées après six mois, les auteurs ont relevé 7 à 8 % de cancers contre environ 1 % chez les femelles entières, sans que l’écart soit statistiquement établi. Ils laissent le choix de l’âge au propriétaire et à son vétérinaire, avec une surveillance chez la femelle.",
+  "sources": ["fci:342", "hart", "rc"]
+ },
+ "labrador-retriever": {
+  "tailles": [["Taille idéale au garrot", "56 à 57 cm", "54 à 56 cm"]],
+  "taille_note": "L’écart de taille entre mâle et femelle est faible. La différence se joue plutôt sur la carrure et le poids, que le standard ne chiffre pas : il demande un chien actif, sans poids ni masse excessifs. Un Labrador rond n’est donc pas un Labrador typique, c’est un Labrador trop lourd.",
+  "robes": ["Noir", "Jaune, du crème clair au roux renard", "Marron (foie ou chocolat), du clair au foncé"],
+  "robes_note": "Il n’existe que trois couleurs, unies. Une petite tache blanche est admise sur la poitrine et à l’arrière des paturons. Le « Labrador blanc » est un jaune très clair et le « fox red » un jaune très soutenu. Une robe présentée comme rare, argentée ou charbon par exemple, ne correspond pas au standard : demandez des explications avant de payer plus cher.",
+  "croissance": "Royal Canin, un fabricant d’aliments, considère les chiens de 26 à 44 kg comme adultes vers quinze mois. D’ici là, évitez les longues courses, les sauts et les escaliers à répétition, car la race est sujette à la dysplasie de la hanche et du coude. Et comptez les friandises dès le premier jour : un chiot Labrador réclame toujours.",
+  "sterilisation": "Dans une étude de l’université de Californie à Davis portant sur 1 933 Labradors, 6 % des chiens entiers avaient un trouble articulaire, contre 13 % des mâles opérés avant six mois et 11 à 12 % des femelles opérées avant un an. Les auteurs suggèrent d’attendre plus de six mois pour un mâle et plus d’un an pour une femelle. Aucune hausse nette des cancers suivis n’a été relevée.",
+  "sources": ["fci:122", "hart", "rc"]
+ },
+ "teckel": {
+  "tailles": [["Teckel standard, tour de poitrine", "plus de 37 à 47 cm", "plus de 35 à 45 cm"], ["Teckel nain, tour de poitrine", "plus de 32 à 37 cm", "plus de 30 à 35 cm"], ["Kaninchen, tour de poitrine", "27 à 32 cm", "25 à 30 cm"]],
+  "taille_note": "Le Teckel se classe au tour de poitrine, mesuré au ruban à partir de quinze mois. C’est important au moment de l’achat : personne ne peut garantir qu’un chiot de deux mois restera nain ou kaninchen. Regardez la taille des parents, et méfiez-vous d’une promesse trop ferme.",
+  "robes": ["Fauve uni", "Noir et feu", "Marron et feu", "Arlequin (merle)", "Bringé", "Sanglier et marron sanglier, en poil dur"],
+  "robes_note": "Une petite tache blanche de trois centimètres au plus est tolérée sur la poitrine, et toute robe non décrite par le standard est éliminatoire. La robe arlequin vient du gène merle : ne prenez jamais un chiot né de deux parents arlequin, car il est exposé à la surdité et aux malformations des yeux.",
+  "croissance": "Royal Canin, un fabricant d’aliments, situe l’âge adulte vers huit mois pour les très petits chiens et vers dix mois pour ceux de 5 à 10 kg. Le dos se protège dès le premier jour : portez le chiot dans les escaliers, installez une rampe près du canapé et soulevez-le en soutenant l’avant et l’arrière en même temps.",
+  "sterilisation": "Dans une étude de l’université de Californie à Davis portant sur 658 Teckels, la stérilisation n’a augmenté ni les troubles articulaires, ni les cancers suivis, ni les problèmes de disque. Ces derniers sont en revanche très présents, avec ou sans opération : 53 % des mâles entiers et 38 % des femelles entières vus dans cet hôpital vétérinaire en avaient un. L’âge se choisit donc avec votre vétérinaire, et la vraie priorité reste la ligne.",
+  "sources": ["fci:148", "hart", "rc"]
+ },
+ "beauceron": {
+  "tailles": [["Taille au garrot", "65 à 70 cm", "61 à 68 cm"]],
+  "taille_note": "Les deux fourchettes se chevauchent : une grande femelle peut dépasser un petit mâle. Le standard ne donne pas de poids, et celui de cette fiche, de 32 à 50 kg, couvre les deux sexes. Dans tous les cas, l’adulte est un chien puissant, qu’il faut savoir tenir en laisse.",
+  "robes": ["Noir et feu, dit bas-rouge", "Arlequin : gris, noir et feu"],
+  "robes_note": "Le surnom de Bas-Rouge vient des marques feu qui montent sur les pattes. Chez l’arlequin, le gris et le noir se partagent la robe à parts à peu près égales. Cette robe est liée au gène merle : un chiot ne doit jamais naître de deux parents arlequin, à cause du risque de surdité et de malformations des yeux.",
+  "croissance": "Royal Canin, un fabricant d’aliments, situe l’âge adulte vers quinze mois pour les chiens de 26 à 44 kg, et entre dix-huit et vingt-quatre mois au-delà. Le caractère, lui, se pose encore plus tard. Ménagez ses articulations pendant toute cette période, et utilisez-la pour lui faire rencontrer du monde : c’est là que se construit un gardien fiable.",
+  "sterilisation": "Il n’existe pas de chiffres propres au Beauceron dans les deux études de l’université de Californie à Davis qui servent de repère ici. Chez les chiens croisés de 20 kg et plus, les mêmes auteurs ont trouvé davantage de troubles articulaires quand l’opération avait lieu avant un an. Pour un chien de ce gabarit, c’est une bonne raison de discuter d’un âge plus tardif avec votre vétérinaire.",
+  "sources": ["fci:44", "mix", "rc"]
+ },
+ "briard": {
+  "tailles": [["Taille au garrot", "62 à 68 cm", "56 à 64 cm"]],
+  "taille_note": "Un mâle en poil paraît encore plus grand qu’il ne l’est. Le standard ne donne pas de poids : la fourchette de 25 à 45 kg de cette fiche va de la femelle légère au grand mâle. Mâle ou femelle, le temps de brossage est le même, et c’est souvent ce qui décide.",
+  "robes": ["Noir", "Fauve", "Fauve charbonné, souvent avec un masque", "Gris", "Bleu"],
+  "robes_note": "Toutes les robes peuvent grisonner plus ou moins, si bien que la couleur du chiot n’est pas toujours celle de l’adulte. Le blanc, le marron et l’acajou excluent un chien du standard, comme une robe de deux couleurs distinctes. Le poil est long, sec et ondulé, et le standard le compare à du poil de chèvre.",
+  "croissance": "Royal Canin, un fabricant d’aliments, considère les chiens de 26 à 44 kg comme adultes vers quinze mois. Profitez des premiers mois, quand le poil est encore court, pour habituer le chiot à la brosse, au peigne et à l’inspection des pattes : quelques minutes par jour suffisent, et vous éviterez des séances de lutte une fois le long poil installé.",
+  "sterilisation": "Il n’existe pas de chiffres propres au Briard dans les deux études de l’université de Californie à Davis qui servent de repère ici. Chez les chiens croisés de 20 kg et plus, les mêmes auteurs ont trouvé davantage de troubles articulaires quand l’opération avait lieu avant un an. Parlez-en à votre vétérinaire, en pensant aussi à la dysplasie de la hanche, connue dans la race.",
+  "sources": ["fci:113", "mix", "rc"]
+ },
+ "jack-russell-terrier": {
+  "tailles": [["Taille idéale au garrot", "25 à 30 cm", "25 à 30 cm"], ["Poids", "environ 5 à 6 kg", "environ 5 à 6 kg"]],
+  "taille_note": "Le standard ne fait pas de différence entre mâle et femelle. Il donne une règle simple : un kilo pour cinq centimètres au garrot, soit environ 5 kg pour un chien de 25 cm et 6 kg pour un chien de 30 cm. Si le vôtre est plus haut sur pattes et plus carré, il s’agit peut-être d’un Parson Russell, qui est une autre race.",
+  "robes": ["Blanc et noir", "Blanc et feu", "Blanc, noir et feu"],
+  "robes_note": "Le blanc doit toujours dominer. Les marques feu vont du fauve clair au châtaigne. Le poil peut être lisse, rude ou « fil de fer », et le standard demande de ne pas l’épiler pour lui donner l’aspect d’une autre texture.",
+  "croissance": "Royal Canin, un fabricant d’aliments, considère les chiens de 5 à 10 kg comme adultes vers dix mois. Tout va donc très vite : l’instinct de chasse se réveille alors que le rappel n’est pas encore acquis. Travaillez-le dès l’arrivée à la maison, en longe, et présentez au chiot des chiens de tous gabarits.",
+  "sterilisation": "Dans une étude de l’université de Californie à Davis portant sur 376 Jack Russell, la stérilisation n’a augmenté ni les troubles articulaires ni les cancers suivis, quel que soit l’âge. Le choix du moment se fait donc avec votre vétérinaire. Ne comptez pas sur l’opération pour calmer un chien qui manque d’exercice : elle ne remplace ni les sorties ni l’éducation.",
+  "sources": ["fci:345", "hart", "rc"]
+ },
+ "bouvier-bernois": {
+  "tailles": [["Taille au garrot", "64 à 70 cm", "58 à 66 cm"], ["Taille idéale", "66 à 68 cm", "60 à 63 cm"]],
+  "taille_note": "L’écart est net : environ six centimètres entre un mâle et une femelle de taille idéale. Le standard ne donne pas de poids, et celui de cette fiche, de 32 à 52 kg, couvre les deux sexes. Si vous hésitez à cause du gabarit, de la voiture ou des escaliers, une femelle, plus petite et plus légère, simplifie la vie de tous les jours.",
+  "robes": ["Tricolore : noir, feu et blanc"],
+  "robes_note": "C’est la seule robe admise. Le fond est noir, avec des marques feu sur les joues, au-dessus des yeux, sur les pattes et la poitrine, une liste blanche sur la tête et une plage blanche du cou au poitrail. Un Bernois d’une autre couleur ne correspond pas au standard.",
+  "croissance": "Royal Canin, un fabricant d’aliments, situe l’âge adulte vers quinze mois pour les chiens de 26 à 44 kg, et entre dix-huit et vingt-quatre mois au-delà. C’est une longue période où un corps lourd repose sur des articulations encore fragiles. Pas d’escaliers à répétition, pas de sauts du coffre, et une croissance régulière plutôt que rapide.",
+  "sterilisation": "Chez le mâle, l’âge compte beaucoup. Dans une étude de l’université de Californie à Davis portant sur 235 Bouviers Bernois, 4 % des mâles entiers avaient un trouble articulaire, contre 23 à 24 % de ceux opérés avant deux ans. Les auteurs suggèrent d’attendre bien au-delà de deux ans. Chez la femelle, aucune hausse n’a été établie, mais les effectifs étaient plus petits : le choix se fait avec le vétérinaire.",
+  "sources": ["fci:45", "hart", "rc"]
+ },
+ "yorkshire-terrier": {
+  "tailles": [["Poids", "jusqu’à 3,2 kg", "jusqu’à 3,2 kg"]],
+  "taille_note": "Le standard fixe un seul plafond, le même pour les deux sexes, et ne donne pas de taille au garrot. Il ne reconnaît ni « mini », ni « toy », ni « teacup » : ces mots servent à vendre des chiens très petits, souvent plus fragiles, et non une variété de la race.",
+  "robes": ["Bleu acier foncé sur le dos, feu doré sur la tête, la poitrine et les pattes"],
+  "robes_note": "C’est la seule robe admise. Ne soyez pas surpris par le chiot : il naît noir et feu, puis le noir s’éclaircit peu à peu vers le bleu acier au cours des premières années. Une couleur présentée comme rare, chocolat ou doré uni par exemple, ne correspond pas au standard.",
+  "croissance": "Royal Canin, un fabricant d’aliments, considère les très petits chiens comme adultes vers huit mois. Pendant ces quelques mois, tout est plus risqué que pour un grand chiot : une chute des bras, une porte, un jeu trop brusque avec un enfant. Vérifiez aussi que les dents de lait tombent bien, car la race a tendance à les garder.",
+  "sterilisation": "Dans une étude de l’université de Californie à Davis portant sur 685 Yorkshires, la stérilisation n’a augmenté ni les troubles articulaires ni les cancers suivis, quel que soit l’âge. Chez les femelles entières, 7 % ont eu une infection de l’utérus. Le moment se choisit avec votre vétérinaire, qui peut en profiter pour retirer les dents de lait restantes.",
+  "sources": ["fci:86", "hart", "rc"]
+ },
+ "cocker-spaniel": {
+  "tailles": [["Taille au garrot, environ", "39 à 41 cm", "38 à 39 cm"], ["Poids, environ", "13 à 14,5 kg", "13 à 14,5 kg"]],
+  "taille_note": "Mâles et femelles se ressemblent beaucoup : un à deux centimètres d’écart, et la même fourchette de poids dans le standard. La vraie différence de gabarit vient de la gourmandise, à surveiller chez les deux.",
+  "robes": ["Unies : noir, rouge, doré, marron, noir et feu, marron et feu", "Bicolores : blanc avec noir, orange, marron ou citron", "Tricolores : noir ou marron, blanc et feu", "Rouannées : bleu, orange, citron ou marron, avec ou sans feu"],
+  "robes_note": "Peu de races offrent un tel choix. Chez les robes unies, le blanc n’est toléré qu’en petite quantité sur la poitrine. Une robe rouannée mêle poils blancs et poils colorés : le « bleu rouan » est ainsi un mélange de noir et de blanc.",
+  "croissance": "Royal Canin, un fabricant d’aliments, considère les chiens de 11 à 25 kg comme adultes vers douze mois. Mettez cette année à profit pour l’habituer aux soins qu’il recevra toute sa vie : manipulation des oreilles, brosse, tondeuse, bain. Un Cocker qui se laisse faire à six mois vous simplifiera les dix années suivantes.",
+  "sterilisation": "Dans une étude de l’université de Californie à Davis portant sur 369 Cockers, 11 % des mâles opérés avant six mois ont eu un trouble articulaire, contre 1 à 3 % des chiens entiers. Chez les femelles opérées entre un et deux ans, 17 % ont eu un cancer, un type de tumeur de la peau appelé mastocytome. Les auteurs suggèrent d’attendre plus de six mois pour un mâle et plus de deux ans pour une femelle. L’étude parle de « Cocker Spaniel » sans distinguer l’anglais de l’américain : prenez ces chiffres comme un repère, et demandez l’avis de votre vétérinaire.",
+  "sources": ["fci:5", "hart", "rc"]
+ }
+}
